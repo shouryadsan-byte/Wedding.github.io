@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Wedding Invitation — Suresh &amp; Nandini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal-maroon: #3b0815;
+      --royal-maroon-deep: #24040c;
+      --royal-burgundy: #540d1f;
+      --ivory-silk: #fcf5e5;
+      --ivory-warm: #f7ebd2;
+      --gold-light: #f6e29c;
+      --gold-mid: #d4af37;
+      --gold-dark: #9c7216;
+      --text-maroon: #4e0c1d;
+      --text-muted: #703342;
+      --card-w: min(90vw, 470px);
+      --card-h: min(76vh, 660px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 35%, #4b0d1e 0%, #26050e 55%, #120206 100%);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mandala-backdrop {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(92vw, 760px);
+      height: min(92vw, 760px);
+      transform: translate(-50%, -50%);
+      opacity: 0.09;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowSpin 90s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 16px;
+      gap: 10px;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(36, 4, 12, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-mid);
+      box-shadow: 0 0 10px var(--gold-mid);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-royal {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: linear-gradient(135deg, rgba(84, 13, 31, 0.9), rgba(45, 6, 16, 0.95));
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-royal:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-royal.active {
+      background: linear-gradient(135deg, #d4af37, #a47817);
+      color: #24040c;
+      font-weight: 700;
+      border-color: #fff2be;
+    }
+
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      perspective: 2200px;
+      padding: 6px 0;
+    }
+
+    .book-tilt {
+      position: relative;
+      width: var(--card-w);
+      height: var(--card-h);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    .book-shadow {
+      position: absolute;
+      inset: 14px -10px -18px 10px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 74%);
+      transform: translateZ(-40px);
+      pointer-events: none;
+      filter: blur(10px);
+    }
+
+    .page-leaf {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      transition: transform 1.15s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.8s ease;
+      border-radius: 10px 16px 16px 10px;
+      cursor: pointer;
+    }
+
+    .page-leaf.flipped {
+      transform: rotateY(-180deg);
+      pointer-events: none;
+    }
+
+    .page-leaf[data-page="1"] { z-index: 4; }
+    .page-leaf[data-page="2"] { z-index: 3; }
+    .page-leaf[data-page="3"] { z-index: 2; }
+    .page-leaf[data-page="4"] { z-index: 1; }
+
+    .page-leaf.flipped[data-page="1"] { z-index: 1; }
+    .page-leaf.flipped[data-page="2"] { z-index: 2; }
+    .page-leaf.flipped[data-page="3"] { z-index: 3; }
+
+    .page-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px 16px 16px 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(212, 175, 55, 0.55);
+    }
+
+    .page-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(180deg);
+      border-radius: 16px 10px 10px 16px;
+      background: linear-gradient(135deg, #2d0610 0%, #480c1c 50%, #24040c 100%);
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset -18px 0 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .page-back::after {
+      content: "✦";
+      font-size: 2.2rem;
+      color: rgba(212, 175, 55, 0.25);
+    }
+
+    .theme-maroon {
+      background: radial-gradient(circle at 50% 42%, #591024 0%, #3b0815 62%, #26040d 100%);
+      color: var(--gold-light);
+    }
+
+    .theme-ivory {
+      background-color: var(--ivory-silk);
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 252, 244, 0.92), rgba(244, 229, 198, 0.92)),
+        repeating-radial-gradient(circle at 0 0, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 12px, transparent 12px, transparent 24px);
+      color: var(--text-maroon);
+    }
+
+    .inner-frame { position: relative; width: 100%; height: 100%; padding: 14px; display: flex; flex-direction: column; }
+
+    .gold-border-outer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--gold-mid);
+      border-radius: 8px 12px 12px 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+
+    .gold-border-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 6px 9px 9px 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.4) transparent;
+    }
+
+    .corner-ornament { position: absolute; width: 24px; height: 24px; pointer-events: none; opacity: 0.9; }
+    .corner-tl { top: 4px; left: 4px; }
+    .corner-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .corner-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .corner-br { bottom: 4px; right: 4px; transform: scale(-1); }
+
+    .auspicious-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      padding-bottom: 4px;
+    }
+
+    .auspicious-row.telugu {
+      font-family: 'Noto Serif Telugu', serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-weight: 600;
+    }
+
+    .gold-foil-text {
+      background: linear-gradient(120deg, #f9e8a8 0%, #d4af37 35%, #fff5cc 50%, #c99721 75%, #f9e8a8 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 5.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .deity-medallion {
+      width: min(58vw, 248px);
+      height: min(58vw, 248px);
+      max-height: 36vh;
+      max-width: 36vh;
+      border-radius: 16px;
+      padding: 5px;
+      background: linear-gradient(135deg, #f6e29c, #b58318, #f6e29c);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.25);
+      margin: 4px 0;
+      flex-shrink: 0;
+    }
+
+    .deity-medallion img, .deity-medallion-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .cover-mantra { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: #f4dca0; letter-spacing: 0.03em; }
+    .cover-couple { font-family: 'Great Vibes', cursive; font-size: clamp(2.1rem, 5vw, 2.85rem); line-height: 1.1; margin: 2px 0; }
+    .cover-sub { font-family: 'Cinzel Decorative', serif; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f0d78c; }
+
+    .cover-date-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 5px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 999px;
+      background: rgba(25, 3, 9, 0.55);
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: #fae7ab;
+    }
+
+    .tap-hint {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      animation: pulseSoft 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.55; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
+
+    .ivory-heading { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.15rem, 3vw, 1.42rem); font-weight: 700; color: #6b1027; letter-spacing: 0.05em; margin: 2px 0; }
+
+    .divider-gold {
+      width: 68%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c4962c, transparent);
+      margin: 4px auto;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .divider-gold::after {
+      content: "❖";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ivory-silk);
+      padding: 0 6px;
+      color: #b8860b;
+      font-size: 0.7rem;
+    }
+
+    .theme-maroon .divider-gold::after { background: #3b0815; color: var(--gold-mid); }
+    .english-invite-copy { font-size: 0.92rem; line-height: 1.38; color: #4f1322; max-width: 94%; }
+    .couple-block { margin: 4px 0; }
+    .prefix-small { font-style: italic; font-size: 0.86rem; color: #6d2738; }
+    .name-highlight { font-family: 'Great Vibes', cursive; font-size: clamp(1.65rem, 4vw, 2.05rem); color: #6b0f26; line-height: 1.15; }
+    .parents-note { font-size: 0.8rem; color: #5b2230; font-style: italic; }
+
+    .details-box {
+      width: 100%;
+      border: 1px solid rgba(184, 134, 11, 0.55);
+      border-radius: 10px;
+      background: rgba(255, 250, 238, 0.72);
+      padding: 7px 10px;
+      margin: 3px 0;
+    }
+
+    .details-label { font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9e6f10; }
+    .details-value { font-size: 0.88rem; font-weight: 600; color: #470a19; line-height: 1.32; }
+    .invited-block { margin-top: 2px; }
+    .invited-names { font-family: 'Cinzel', serif; font-size: 0.84rem; font-weight: 700; color: #5d0d21; }
+    .compliments-note { font-size: 0.78rem; font-style: italic; color: #6a2d3d; }
+
+    .telugu-card { font-family: 'Noto Serif Telugu', serif; color: #490b1b; }
+    .telugu-title { font-size: clamp(1.02rem, 2.8vw, 1.24rem); font-weight: 700; color: #6b0f26; margin: 2px 0; }
+    .telugu-sloka { font-size: 0.74rem; line-height: 1.42; color: #7c3818; font-weight: 600; }
+    .telugu-muhurtham { font-size: 0.75rem; line-height: 1.45; color: #480c1b; font-weight: 600; }
+    .telugu-names { font-size: 1.08rem; font-weight: 700; color: #6b0f26; line-height: 1.35; }
+    .telugu-body { font-size: 0.73rem; line-height: 1.46; color: #4d1523; }
+
+    .telugu-venue-box {
+      width: 100%;
+      border: 1px solid rgba(184, 134, 11, 0.6);
+      border-radius: 10px;
+      background: rgba(255, 250, 238, 0.75);
+      padding: 6px 10px;
+    }
+
+    .deity-medallion-sm {
+      width: min(50vw, 210px);
+      height: min(50vw, 210px);
+      max-height: 30vh;
+      max-width: 30vh;
+      border-radius: 14px;
+      padding: 4px;
+      background: linear-gradient(135deg, #f6e29c, #b58318, #f6e29c);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .location-card {
+      width: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      border-radius: 12px;
+      background: rgba(22, 3, 8, 0.58);
+      padding: 10px 12px;
+    }
+
+    .location-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-mid); margin-bottom: 3px; }
+    .location-venue { font-family: 'Cinzel', serif; font-size: 0.92rem; font-weight: 700; color: #fff0c2; line-height: 1.3; }
+    .location-address { font-size: 0.86rem; color: #f3dfb0; margin-top: 2px; }
+    .countdown-strip { display: flex; justify-content: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .cd-pill { min-width: 52px; padding: 4px 6px; border-radius: 8px; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.35); }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 0.86rem; font-weight: 700; color: var(--gold-light); }
+    .cd-lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: #dfbe74; }
+
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e5c358, #b4841b);
+      color: #24040c;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .map-link-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45); }
+    .closing-line { font-style: italic; font-size: 0.86rem; line-height: 1.38; color: #f7e6b7; max-width: 94%; }
+
+    .bottom-dock {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(36, 4, 12, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .page-dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+    .page-pill {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(84, 13, 31, 0.45);
+      color: #ebd397;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .page-pill.active {
+      background: linear-gradient(135deg, #d4af37, #a47817);
+      color: #24040c;
+      font-weight: 700;
+      border-color: #fff2be;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(24, 3, 9, 0.94);
+      border: 1px solid var(--gold-mid);
+      color: var(--gold-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      :root { --card-w: 93vw; --card-h: 72vh; }
+      .top-bar { border-radius: 16px; justify-content: center; }
+      .bottom-dock { border-radius: 18px; padding: 8px 10px; }
+      .page-pill span.lbl { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="particles"></canvas>
+
+  <svg class="mandala-backdrop" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="95" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="3 3" />
+    <circle cx="100" cy="100" r="78" stroke="#d4af37" stroke-width="0.8" />
+    <circle cx="100" cy="100" r="58" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="2 4" />
+    <circle cx="100" cy="100" r="36" stroke="#d4af37" stroke-width="0.8" />
+    <g stroke="#d4af37" stroke-width="0.6">
+      <line x1="100" y1="5" x2="100" y2="195" />
+      <line x1="5" y1="100" x2="195" y2="100" />
+      <line x1="33" y1="33" x2="167" y2="167" />
+      <line x1="167" y1="33" x2="33" y2="167" />
+    </g>
+  </svg>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <span>SURESH &amp; NANDINI • 13 DEC 2026</span>
+      </div>
+      <div class="top-controls">
+        <button id="btnAutoPlay" class="btn-royal" type="button" title="Toggle 3D Auto-Tour">
+          <span>▶</span><span id="autoPlayLabel">3D Auto-Tour</span>
+        </button>
+        <button id="btnChime" class="btn-royal" type="button" title="Play Sacred Temple Ambience">
+          <span>🔔</span><span id="chimeLabel">Temple Ambience</span>
+        </button>
+        <label class="btn-royal" for="songInput" title="Load your own wedding song to preview with 3D animation">
+          <span>🎵</span><span id="songLabel">Add Song</span>
+        </label>
+        <input id="songInput" type="file" accept="audio/*" style="display:none" />
+      </div>
+    </header>
+
+    <main class="stage-wrapper" id="stageWrapper">
+      <div class="book-tilt" id="bookTilt">
+        <div class="book-shadow"></div>
+
+        <!-- PAGE 1: Lord Ganesh's Blessings -->
+        <section class="page-leaf" data-page="1" aria-label="Page 1: Lord Ganesh's Blessings">
+          <div class="page-face theme-maroon">
+            <div class="inner-frame">
+              <div class="gold-border-outer">
+                <div class="gold-border-inner">
+                  <svg class="corner-ornament corner-tl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-tr" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-bl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-br" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+
+                  <div class="auspicious-row">
+                    <span>Srirasthu</span>
+                    <span>Shubhamasthu</span>
+                    <span>Avighnamasthu</span>
+                  </div>
+
+                  <div class="deity-medallion">
+                    <img src="ganesh.png" alt="Lord Ganesha Royal Gold Illustration" />
+                  </div>
+
+                  <div>
+                    <div class="cover-mantra">With the Divine Blessings of Lord Vigneshwara</div>
+                    <div class="cover-sub" style="margin-top:4px;">Royal Wedding Invitation</div>
+                    <h1 class="cover-couple gold-foil-text">Suresh &amp; Nandini</h1>
+                    <div class="cover-date-pill">SUNDAY • 13 DECEMBER 2026 • 8:08 AM</div>
+                  </div>
+
+                  <div class="tap-hint">Click or Swipe to Turn Page ➔</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-back"></div>
+        </section>
+
+        <!-- PAGE 2: English Note -->
+        <section class="page-leaf" data-page="2" aria-label="Page 2: English Wedding Invitation">
+          <div class="page-face theme-ivory">
+            <div class="inner-frame">
+              <div class="gold-border-outer">
+                <div class="gold-border-inner">
+                  <svg class="corner-ornament corner-tl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-tr" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-bl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-br" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+
+                  <div class="auspicious-row" style="color:#78142c;">
+                    <span>Srirasthu</span>
+                    <span>Shubhamasthu</span>
+                    <span>Avighnamasthu</span>
+                  </div>
+
+                  <h2 class="ivory-heading">Wedding Invitation</h2>
+                  <div class="divider-gold"></div>
+
+                  <p class="english-invite-copy">
+                    We solicit your gracious presence with family and friends on the auspicious occasion of the marriage of our elder son
+                  </p>
+
+                  <div class="couple-block">
+                    <div><span class="prefix-small">Chi.</span> <span class="name-highlight">Suresh</span></div>
+                    <div class="prefix-small" style="margin: 1px 0;">with</div>
+                    <div><span class="prefix-small">Chi. La. Sow.</span> <span class="name-highlight">Nandini</span></div>
+                    <div class="parents-note">(Elder D/o. Smt. &amp; Sri Dappukati Shobha - Prasad)</div>
+                  </div>
+
+                  <div class="details-box">
+                    <div class="details-label">Sumuhurtham</div>
+                    <div class="details-value">
+                      Sunday, 13th December 2026,<br />
+                      at 8:08 a.m. &ldquo;Dhanur Lagnam&rdquo;
+                    </div>
+                  </div>
+
+                  <div class="details-box">
+                    <div class="details-label">Venue</div>
+                    <div class="details-value">
+                      Sri Venkateshwara Kalyana Mandapam<br />
+                      Narsimhulapet Vill. &amp; Mdl., Mahabubabad Dist.
+                    </div>
+                  </div>
+
+                  <div class="invited-block">
+                    <div class="details-label">Invited by</div>
+                    <div class="invited-names">Smt. &amp; Sri Darelli Chandramma - Salaiah</div>
+                    <div class="compliments-note">With best compliments from : Near &amp; Dear</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-back"></div>
+        </section>
+
+        <!-- PAGE 3: Telugu Note -->
+        <section class="page-leaf" data-page="3" aria-label="Page 3: Telugu Wedding Invitation">
+          <div class="page-face theme-ivory telugu-card">
+            <div class="inner-frame">
+              <div class="gold-border-outer">
+                <div class="gold-border-inner">
+                  <svg class="corner-ornament corner-tl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-tr" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-bl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-br" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#b8860b" stroke-width="1.6" fill="none"/></svg>
+
+                  <div class="auspicious-row telugu" style="color:#78142c;">
+                    <span>శ్రీరస్తు</span>
+                    <span>శుభమస్తు</span>
+                    <span>అవిఘ్నమస్తు</span>
+                  </div>
+
+                  <h2 class="telugu-title">వివాహ మహోత్సవ ఆహ్వాన శుభపత్రిక</h2>
+
+                  <div class="telugu-sloka">
+                    శ్లో॥ ఆదిత్యాది గ్రహాస్సర్వే స్వనక్షత్ర స్వరాశయః ।<br />
+                    కుర్వంతు మంగళం తాభ్యాం యయోరుద్వాహ పత్రికాః ॥
+                  </div>
+
+                  <div class="divider-gold"></div>
+
+                  <div class="telugu-muhurtham">
+                    స్వస్తిశ్రీ చాంద్రమాన శ్రీ పరాభవ నామ సంవత్సర మార్గశిర మాస శుక్ల చవితి<br />
+                    ఆదివారం తేదీ 13-12-2026 ఉదయం గం॥ 8:08 ని॥లకు<br />
+                    శ్రవణా నక్షత్రయుక్త ధనుర్ లగ్న పుష్కరాంశ సుముహూర్తమున
+                  </div>
+
+                  <div>
+                    <div class="telugu-body">మా జ్యేష్ఠ పుత్రుడు</div>
+                    <div class="telugu-names">చి॥ సురేష్ కు — చి॥ల॥సౌ॥ నందిని ని</div>
+                    <div class="telugu-body" style="font-size:0.7rem;">
+                      (ముంగిమడుగు గ్రామ వా॥లు శ్రీమతి &amp; శ్రీ డప్పుకాటి శోభ - ప్రసాద్ గార్ల జ్యేష్ఠ పుత్రిక)
+                    </div>
+                  </div>
+
+                  <p class="telugu-body">
+                    ఇచ్చి వివాహము జరిపించుటకు వేదమూర్తులైన బ్రాహ్మణోత్తములచే నిర్ణయించబడినది.
+                    కావున తామెల్లరు సకుటుంబ సమేతముగా విచ్చేసి నూతన వధూవరులను ఆశీర్వదించి,
+                    భోజన తాంబూలాదులు స్వీకరించి మమ్మానందింపజేయ ప్రార్థన.
+                  </p>
+
+                  <div class="telugu-venue-box">
+                    <div style="font-size:0.7rem; font-weight:700; color:#9e6f10;">కళ్యాణ వేదిక :</div>
+                    <div style="font-size:0.82rem; font-weight:700; color:#5d0d21;">శ్రీ వేంకటేశ్వర కళ్యాణ మండపం</div>
+                    <div style="font-size:0.74rem; color:#490b1b;">గ్రా॥ &amp; మం॥ నర్సింహులపేట, జిల్లా మహబూబాబాద్.</div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.7rem; color:#9e6f10; font-weight:700;">ఆహ్వానించువారు :</div>
+                    <div style="font-size:0.84rem; font-weight:700; color:#5d0d21;">శ్రీమతి &amp; శ్రీ దారెల్లి చంద్రమ్మ - సాలయ్య</div>
+                    <div style="font-size:0.72rem; color:#6a2d3d;">బంధుమిత్రుల అభినందనలతో</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-back"></div>
+        </section>
+
+        <!-- PAGE 4: Lord Venkateswara Swamy & Consort + Location + Closing Line -->
+        <section class="page-leaf" data-page="4" aria-label="Page 4: Lord Venkateswara Swamy and Venue">
+          <div class="page-face theme-maroon">
+            <div class="inner-frame">
+              <div class="gold-border-outer">
+                <div class="gold-border-inner">
+                  <svg class="corner-ornament corner-tl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-tr" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-bl" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+                  <svg class="corner-ornament corner-br" viewBox="0 0 32 32"><path d="M2 30V8C2 4.7 4.7 2 8 2h22M7 22c0-8.3 6.7-15 15-15" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>
+
+                  <div class="auspicious-row">
+                    <span>Om Namo Venkatesaya</span>
+                    <span>✦</span>
+                    <span style="font-family:'Noto Serif Telugu', serif;">శ్రీనివాస కళ్యాణం</span>
+                  </div>
+
+                  <div class="deity-medallion-sm">
+                    <img src="venkateswara.png" alt="Lord Venkateswara Swamy and Goddess Padmavati Royal Gold Illustration" />
+                  </div>
+
+                  <div class="location-card">
+                    <div class="location-title">Kalyana Vedika • Venue &amp; Muhurtham</div>
+                    <div class="location-venue">Sri Venkateshwara Kalyana Mandapam</div>
+                    <div class="location-address">
+                      Narsimhulapet Vill. &amp; Mdl., Mahabubabad Dist., Telangana<br />
+                      Sunday, 13th December 2026 • 8:08 AM (Dhanur Lagnam)
+                    </div>
+
+                    <div class="countdown-strip" id="countdownStrip">
+                      <div class="cd-pill"><div class="cd-num" id="cdDays">0</div><div class="cd-lbl">Days</div></div>
+                      <div class="cd-pill"><div class="cd-num" id="cdHours">0</div><div class="cd-lbl">Hours</div></div>
+                      <div class="cd-pill"><div class="cd-num" id="cdMins">0</div><div class="cd-lbl">Mins</div></div>
+                      <div class="cd-pill"><div class="cd-num" id="cdSecs">0</div><div class="cd-lbl">Secs</div></div>
+                    </div>
+
+                    <a
+                      class="map-link-btn"
+                      href="https://www.google.com/maps/search/?api=1&query=Sri+Venkateshwara+Kalyana+Mandapam+Narsimhulapet+Mahabubabad"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>📍</span><span>Open Venue in Google Maps</span>
+                    </a>
+                  </div>
+
+                  <div class="closing-line">
+                    &ldquo;May Lord Venkateswara Swamy &amp; Goddess Padmavati bless Suresh &amp; Nandini with eternal harmony. We eagerly await your gracious presence to bless the newlyweds.&rdquo;
+                    <div style="margin-top:4px; font-family:'Cinzel',serif; font-size:0.72rem; color:#f6e29c;">
+                      — Smt. &amp; Sri Darelli Chandramma - Salaiah &amp; Near &amp; Dear —
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-back"></div>
+        </section>
+      </div>
+    </main>
+
+    <nav class="bottom-dock" aria-label="Invitation Page Controls">
+      <button id="btnPrev" class="btn-royal" type="button">◀ Prev</button>
+      <div class="page-dots">
+        <button class="page-pill active" data-goto="1" type="button">1 <span class="lbl">• Ganesh</span></button>
+        <button class="page-pill" data-goto="2" type="button">2 <span class="lbl">• English</span></button>
+        <button class="page-pill" data-goto="3" type="button">3 <span class="lbl">• తెలుగు</span></button>
+        <button class="page-pill" data-goto="4" type="button">4 <span class="lbl">• Venue</span></button>
+      </div>
+      <button id="btnNext" class="btn-royal" type="button">Next ▶</button>
+    </nav>
+  </div>
+
+  <audio id="customAudio" loop></audio>
+  <div class="toast" id="toast"></div>
+
+    <script>
+    (function () {
+      const totalPages = 4;
+      let currentPage = 1;
+      let autoPlayTimer = null;
+      let touchStartX = 0;
+
+      const pages = Array.from(document.querySelectorAll('.page-leaf'));
+      const pills = Array.from(document.querySelectorAll('.page-pill'));
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnAutoPlay = document.getElementById('btnAutoPlay');
+      const autoPlayLabel = document.getElementById('autoPlayLabel');
+      const bookTilt = document.getElementById('bookTilt');
+      const stageWrapper = document.getElementById('stageWrapper');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function renderPages() {
+        pages.forEach((leaf) => {
+          const p = Number(leaf.dataset.page);
+          if (p < currentPage) leaf.classList.add('flipped');
+          else leaf.classList.remove('flipped');
+        });
+        pills.forEach((pill) => {
+          const g = Number(pill.dataset.goto);
+          pill.classList.toggle('active', g === currentPage);
+        });
+        btnPrev.disabled = currentPage === 1;
+        btnPrev.style.opacity = currentPage === 1 ? '0.45' : '1';
+      }
+
+      function goToPage(target) {
+        if (target < 1) target = 1;
+        if (target > totalPages) target = 1;
+        currentPage = target;
+        renderPages();
+      }
+
+      function nextPage() { goToPage(currentPage < totalPages ? currentPage + 1 : 1); }
+      function prevPage() { if (currentPage > 1) goToPage(currentPage - 1); }
+
+      pages.forEach((leaf) => {
+        leaf.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          nextPage();
+        });
+      });
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          stopAutoPlay();
+          goToPage(Number(pill.dataset.goto));
+        });
+      });
+
+      btnPrev.addEventListener('click', () => { stopAutoPlay(); prevPage(); });
+      btnNext.addEventListener('click', () => { stopAutoPlay(); nextPage(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { stopAutoPlay(); nextPage(); }
+        else if (e.key === 'ArrowLeft') { stopAutoPlay(); prevPage(); }
+      });
+
+      stageWrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      stageWrapper.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          stopAutoPlay();
+          if (dx < 0) nextPage();
+          else prevPage();
+        }
+      }, { passive: true });
+
+      stageWrapper.addEventListener('mousemove', (e) => {
+        const rect = stageWrapper.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        bookTilt.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 7}deg)`;
+      });
+
+      stageWrapper.addEventListener('mouseleave', () => {
+        bookTilt.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+
+      function startAutoPlay() {
+        btnAutoPlay.classList.add('active');
+        autoPlayLabel.textContent = 'Pause 3D Tour';
+        autoPlayTimer = setInterval(() => nextPage(), 5000);
+        showToast('3D Auto-Tour started (5s per page)');
+      }
+
+      function stopAutoPlay() {
+        if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
+        btnAutoPlay.classList.remove('active');
+        autoPlayLabel.textContent = '3D Auto-Tour';
+      }
+
+      btnAutoPlay.addEventListener('click', () => {
+        if (autoPlayTimer) stopAutoPlay();
+        else startAutoPlay();
+      });
+
+      const targetTime = new Date('2026-12-13T08:08:00+05:30').getTime();
+      function updateCountdown() {
+        const now = Date.now();
+        let diff = Math.max(0, targetTime - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= 1000 * 60 * 60 * 24;
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= 1000 * 60 * 60;
+        const mins = Math.floor(diff / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cdDays').textContent = days;
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      let audioCtx = null;
+      let chimeInterval = null;
+      const btnChime = document.getElementById('btnChime');
+      const chimeLabel = document.getElementById('chimeLabel');
+
+      function playSacredBell() {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        [523.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.05 / (idx + 1), now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 3.3);
+        });
+      }
+
+      btnChime.addEventListener('click', () => {
+        if (chimeInterval) {
+          clearInterval(chimeInterval);
+          chimeInterval = null;
+          btnChime.classList.remove('active');
+          chimeLabel.textContent = 'Temple Ambience';
+          showToast('Temple ambience paused');
+          return;
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) { showToast('Audio not supported in this browser'); return; }
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playSacredBell();
+        chimeInterval = setInterval(playSacredBell, 4500);
+        btnChime.classList.add('active');
+        chimeLabel.textContent = 'Ambience On';
+        showToast('Sacred temple chime playing');
+      });
+
+      const songInput = document.getElementById('songInput');
+      const customAudio = document.getElementById('customAudio');
+      const songLabel = document.getElementById('songLabel');
+
+      songInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        customAudio.src = url;
+        customAudio.play().then(() => {
+          songLabel.textContent = 'Playing Song';
+          showToast('Playing: ' + file.name);
+        }).catch(() => {
+          showToast('Song loaded — tap again if blocked');
+        });
+      });
+
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let sparks = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 42; i++) {
+        sparks.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.9 + 0.5,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.25,
+          a: Math.random() * 0.6 + 0.2
+        });
+      }
+
+      function animateSparks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparks.forEach((s) => {
+          s.y += s.vy;
+          s.x += s.vx;
+          if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(246, 226, 156, ${s.a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateSparks);
+      }
+      animateSparks();
+
+      renderPages();
+    })();
+  </script>
+</body>
+</html>
